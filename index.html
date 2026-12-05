@@ -2207,19 +2207,11 @@ function renderOnboardingScreen(){
 
   else if (ob.step===3){ // paso 3: elegir plan, antes de entrar por primera vez
     box.innerHTML = tf('ui.f139bde7',[onboardingProgressHTML()]);
-    const plans = state.profileType==='entrenador' ? [
-      {key:'gratis', name:t('ui.00f5fed3'), price:'0 €', desc:t('ui.9c0dc7f4')},
-    ] : [
-      {key:'gratis', name:t('ui.00f5fed3'), price:'0 €', desc:t('ui.d709336a')},
-      {key:'premium_mensual', name:t('ui.6c2f2888'), price:t('ui.87059816'), desc:t('ui.f18b478d')},
-      {key:'premium_anual', name:t('ui.d6ce4c34'), price:t('ui.6ca854da'), desc:t('ui.749364af')},
-      {key:'familiar_basica_mensual', name:t('ui.2c9814bd'), price:t('ui.58ba460b'), desc:t('ui.5e48f0af')},
-      {key:'familiar_premium_mensual', name:t('ui.ab2c1df3'), price:t('ui.dff27a02'), desc:t('ui.1ceab1e6')},
+    const plans = [
+      {key:'premium_mensual', name:t('ui.6c2f2888'), price:'9,99 €/mes', desc:t('ui.f18b478d')},
+      {key:'premium_semestral', name:'Semestral', price:'49,99 € / 6 meses', desc:t('ui.f18b478d')},
+      {key:'premium_anual', name:t('ui.d6ce4c34'), price:'79,99 €/año', desc:t('ui.f18b478d')},
     ];
-    if (state.profileType==='entrenador'){
-      plans.push({key:'entrenador_mensual', name:t('ui.3115c14f'), price:t('ui.0c6db22d'), desc:t('ui.e7f10640')});
-      plans.push({key:'entrenador_anual', name:t('ui.4ee071b9'), price:t('ui.1e430104'), desc:t('ui.576ab9ba')});
-    }
     const plansWrap=document.createElement('div'); plansWrap.style.cssText='display:flex;flex-direction:column;gap:2px;margin-bottom:5px;';
     plans.forEach(p=>{
       const card=document.createElement('button'); card.type='button'; card.className='btn'; card.style.cssText='text-align:left;padding:12px 14px;';
@@ -2823,6 +2815,9 @@ function render(){
   if (typeof needsConsent==='function' && needsConsent()) showConsentGate();
   if (pendingShortcutView && state.onboarded){ state.currentView = pendingShortcutView; pendingShortcutView = null; try { window.history.replaceState({}, '', window.location.pathname); } catch(e){} }
   syncCurrentDayToCalendarAnchor();
+  // cesta.: areas retiradas (entrenador, cobros/afiliados y culturismo). Si por cualquier
+  // via se intenta entrar en ellas, se redirige al calendario (quedan inaccesibles).
+  if (['athleteMyCoach','coachMyAthletes','connect','culturismo'].indexOf(state.currentView) !== -1) state.currentView='calendar';
   // El atributo lang del documento debe seguir el idioma elegido por el usuario, no
   // quedarse fijo en "es" — los lectores de pantalla lo usan para elegir la
   // pronunciación y las reglas de idioma correctas.
@@ -4296,11 +4291,9 @@ function computeNavItems(){
   let navItems = [['calendar',t('nav.calendar'),'📅'],['recipes',t('nav.recipes'),'📖'],
    ['analyzed',t('nav.analyzed'),'📸'],['fitness',t('nav.fitness'),'🏋️'],
    ['pregnancy',t('nav.pregnancy'),'💗'],['baby',t('nav.baby'),'👶'],
-   ['community',t('nav.community'),'👥'],['shopping',t('nav.shopping'),'🛒'],['fullprogress',t('nav.fullprogress'),'📊'],
-   ['connect',t('sidebar.connect'),'🔗'],['culturismo',t('nav.culturismo'),'💪']];
+   ['community',t('nav.community'),'👥'],['shopping',t('nav.shopping'),'🛒'],['fullprogress',t('nav.fullprogress'),'📊']];
   const isOwner = isOwnerCached;
-  if (state.profileType==='entrenador' || isOwner) navItems.splice(5,0,['coachMyAthletes',t('nav.coachMyAthletes'),'🧑‍🏫']);
-  if (state.profileType==='atleta' || isOwner) navItems.splice(5,0,['athleteMyCoach',t('nav.athleteMyCoach'),'🎯']);
+  // cesta.: pestañas de entrenador retiradas (Mis atletas / Mi entrenador)
   if (state.navOrder && state.navOrder.length){
     const byKey = Object.fromEntries(navItems.map(it=>[it[0],it]));
     const ordered = state.navOrder.filter(k=>byKey[k]).map(k=>byKey[k]);
@@ -4479,22 +4472,10 @@ function renderSidebar(){
     settingsMenu.appendChild(adminItem);
   }
 
-  if (state.profileType==='atleta'){
-    const switchItem=document.createElement('button'); switchItem.className='settings-item';
-    switchItem.innerHTML=settingsItemHTML('🔁', t('profile.becomeCoach'), 'var(--indigo)');
-    switchItem.onclick=()=>{
-      settingsOverlay.remove();
-      if (!confirm(t('ui.aff297d0'))) return;
-      state.profileType = 'entrenador';
-      render(); saveState();
-    };
-    settingsMenu.appendChild(switchItem);
-  }
+    /* cesta.: settings-becomeCoach eliminado */
 
-  const referralItem=document.createElement('button'); referralItem.className='settings-item';
-  referralItem.innerHTML=settingsItemHTML('🎁', t('referral.menuItem'), 'var(--indigo)');
-  referralItem.onclick=()=>{ settingsOverlay.remove(); openReferFriendsModal(); };
-  settingsMenu.appendChild(referralItem);
+
+  /* cesta.: settings-referral eliminado */
 
   const exportItem=document.createElement('button'); exportItem.className='settings-item';
   exportItem.innerHTML=settingsItemHTML('📥', t('settings.exportData'), 'var(--indigo)');  exportItem.onclick=()=>{
