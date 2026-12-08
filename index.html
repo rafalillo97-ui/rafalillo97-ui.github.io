@@ -4364,7 +4364,7 @@ function renderSidebar(){
   // Avatar, nombre e iconos en una sola fila (en vez de los iconos en su propia fila
   // arriba) — más compacto. El nombre tiene overflow:hidden con ellipsis, así que si es
   // largo se corta con "…" en vez de empujar a los iconos fuera de la tarjeta.
-  const rightControls=document.createElement('div'); rightControls.style.cssText='display:flex;gap:2px;flex-shrink:0;';
+  const rightControls=document.createElement('div'); rightControls.style.cssText='display:flex;gap:2px;flex-shrink:0;position:relative;z-index:3;';
 
   const profileRow=document.createElement('div'); profileRow.style.cssText='display:flex;align-items:center;gap:8px;min-width:0;';
   const avatarWrap=document.createElement('div'); avatarWrap.style.cssText='width:26px;height:26px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;font-size:13px;';
@@ -4523,7 +4523,7 @@ function renderSidebar(){
   // en "Mi progreso", así que no se pierde nada, solo se deja de repetir aquí.
   // La pastilla del plan va en la MISMA fila que el avatar/nombre/iconos, no debajo —
   // todo el bloque de perfil cabe en una única línea horizontal.
-  const planPill=document.createElement('div'); planPill.id='planPill'; planPill.style.cssText='flex-shrink:0;white-space:nowrap;';
+  const planPill=document.createElement('div'); planPill.id='planPill'; planPill.style.cssText='flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
   planPill.innerHTML = '<span style="font-size:11px;color:var(--ink-soft);">'+t('plan.loading')+'</span>';
   profileRow.appendChild(planPill);
   profileRow.appendChild(rightControls);
