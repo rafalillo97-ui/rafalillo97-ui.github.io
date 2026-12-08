@@ -4496,12 +4496,12 @@ function renderSidebar(){
   settingsMenu.appendChild(exportItem);
 
   const tourItem=document.createElement('button'); tourItem.className='settings-item';
-  tourItem.innerHTML=settingsItemHTML('🧭', t('sidebar.replayTour'), 'var(--indigo)');
+  tourItem.innerHTML=settingsItemHTML('🧭', t('sidebar.replayTour').replace(/^[^\p{L}]+/u,''), 'var(--indigo)');
   tourItem.onclick=()=>{ settingsOverlay.remove(); startInteractiveTour(); };
   settingsMenu.appendChild(tourItem);
 
   const reportItem=document.createElement('button'); reportItem.className='settings-item';
-  reportItem.innerHTML=settingsItemHTML('🐞', t('sidebar.reportBug'), 'var(--indigo)');
+  reportItem.innerHTML=settingsItemHTML('🐞', t('sidebar.reportBug').replace(/^[^\p{L}]+/u,''), 'var(--indigo)');
   reportItem.onclick=()=>{ settingsOverlay.remove(); openReportModal(); };
   settingsMenu.appendChild(reportItem);
 
