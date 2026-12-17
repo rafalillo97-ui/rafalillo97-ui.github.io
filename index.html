@@ -2006,8 +2006,9 @@ function computeRow(item){
 
 /* ============================ ONBOARDING (perfil + primer menú) ============================ */
 function defaultOb(){
-  return {step:-1, username:'', weight:'', height:'', age:'', sex:'hombre', activity:'ligero', goal:'mantenimiento',
-          intensity:'moderado', targets:null, err:'', editOnly:false, profileType:null};
+  // Sin elegir perfil: el perfil de entrenador ya no existe, todos entran como deportista
+  return {step:0, username:'', weight:'', height:'', age:'', sex:'hombre', activity:'ligero', goal:'mantenimiento',
+          intensity:'moderado', targets:null, err:'', editOnly:false, profileType:'atleta'};
 }
 let ob = defaultOb();
 
@@ -17561,16 +17562,12 @@ function openPlanPickerModal(){
   overlay.className='modal-overlay';
   const box=document.createElement('div'); box.className='card'; box.style.cssText='max-width:400px;width:100%;';
   box.innerHTML = t('ui.e63775cf');
-  const plans = state.profileType==='entrenador' ? [] : [
-    {key:'premium_mensual', name:t('ui.6c2f2888'), price:t('ui.87059816'), desc:t('ui.5f9f47ed')},
-    {key:'premium_anual', name:t('ui.d6ce4c34'), price:t('ui.6ca854da'), desc:t('ui.749364af')},
-    {key:'familiar_basica_mensual', name:t('ui.2c9814bd'), price:t('ui.58ba460b'), desc:t('ui.7059fe54')},
-    {key:'familiar_premium_mensual', name:t('ui.ab2c1df3'), price:t('ui.dff27a02'), desc:t('ui.6e8252f9')},
+  // Un único plan de pago (Premium) con tres periodos, igual que en el alta (los planes Familiar y Entrenador ya no existen)
+  const plans = [
+    {key:'premium_mensual', name:t('ui.6c2f2888'), price:'9,99 €/mes', desc:t('ui.f18b478d')},
+    {key:'premium_semestral', name:'Semestral', price:'49,99 € / 6 meses', desc:t('ui.f18b478d')},
+    {key:'premium_anual', name:t('ui.d6ce4c34'), price:'79,99 €/año', desc:t('ui.f18b478d')},
   ];
-  if (state.profileType==='entrenador'){
-    plans.push({key:'entrenador_mensual', name:t('ui.3115c14f'), price:t('ui.0c6db22d'), desc:t('ui.1523efc3')});
-    plans.push({key:'entrenador_anual', name:t('ui.4ee071b9'), price:t('ui.1e430104'), desc:t('ui.576ab9ba')});
-  }
   plans.forEach(p=>{
     const card=document.createElement('button'); card.type='button'; card.className='btn'; card.style.cssText='width:100%;text-align:left;padding:12px 14px;margin-bottom:5px;';
     card.innerHTML = '<div style="display:flex;justify-content:space-between;"><strong>'+p.name+'</strong><span>'+p.price+'</span></div>'+
